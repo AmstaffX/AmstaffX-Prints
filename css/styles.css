@@ -269,14 +269,6 @@ a:hover {
   border-top: 1px solid rgba(0, 232, 240, 0.32);
 }
 
-.reserved {
-  max-width: 40rem;
-  margin: 0.4rem 0 0;
-  padding: 1rem 1.05rem;
-  border: 1px dashed rgba(0, 232, 240, 0.45);
-  color: #c5d0da;
-}
-
 .contact {
   margin: 0.4rem 0 0;
 }

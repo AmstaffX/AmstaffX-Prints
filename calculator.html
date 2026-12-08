@@ -33,7 +33,7 @@
       <div class="page-intro">
         <p class="kicker">AmstaffX · 3D printing</p>
         <h1>3D print quote calculator</h1>
-        <p class="lede">A planning estimate for the 3D printing business under AmstaffX. Enter filament, power, time, and markup. Amounts use the same currency as the prices you type. Product prices are not listed on this site.</p>
+        <p class="lede">Estimate a print for the 3D printing business under AmstaffX. Enter filament, power, time, and markup. Amounts use the same currency as the prices you type.</p>
       </div>
       <p id="quote-status" class="quote-status" aria-live="polite">Enter filament, print time, and markup to see an estimate.</p>
       <noscript>
@@ -68,13 +68,13 @@
               <div class="field">
                 <label for="printerWatts">Printer power (watts)</label>
                 <input id="printerWatts" name="printerWatts" value="120" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="printerWatts-hint printerWatts-error" aria-invalid="false" required>
-                <p class="hint" id="printerWatts-hint">Starts at 120 watts so the field is not empty. Replace it with the draw of the printer while it is printing.</p>
+                <p class="hint" id="printerWatts-hint">Change this to the wattage your printer draws while printing.</p>
                 <p class="field-error" id="printerWatts-error" hidden></p>
               </div>
               <div class="field">
                 <label for="electricityPricePerKwh">Electricity price per kWh</label>
                 <input id="electricityPricePerKwh" name="electricityPricePerKwh" value="0.16" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="electricityPricePerKwh-hint electricityPricePerKwh-error" aria-invalid="false" required>
-                <p class="hint" id="electricityPricePerKwh-hint">Starts at 0.16 per kWh so the field is not empty. Replace it with the rate you pay.</p>
+                <p class="hint" id="electricityPricePerKwh-hint">Change this to the price you pay per kWh.</p>
                 <p class="field-error" id="electricityPricePerKwh-error" hidden></p>
               </div>
             </div>
@@ -151,7 +151,6 @@
     <div class="wrap">
       <p>AmstaffX</p>
       <p>Innovation Without Fences</p>
-      <p>3D printing is one business under AmstaffX.</p>
     </div>
   </footer>
   <script type="module" src="js/calculator.js"></script>

@@ -2,13 +2,13 @@
 
 Static website for AmstaffX, Doug Thurmon's umbrella company. The tagline is Innovation Without Fences.
 
-3D printing is one business under AmstaffX. This site presents that business: printers, filament, and maker gear, in general terms, plus a quote calculator. Other businesses are not named here. The home page leaves an empty section for them.
+3D printing is one business under AmstaffX. This site presents that business: printers, filament, and maker gear, in general terms, plus a quote calculator. Other businesses are not named.
 
 The repository name is AmstaffX-Prints. That name is the GitHub project. It is not a claim that AmstaffX itself is a 3D printing company.
 
 ## Pages
 
-- `index.html` — AmstaffX home page, with the 3D printing section, a reserved space for other businesses, and contact placeholders.
+- `index.html` — AmstaffX home page, with the 3D printing business and a contact email.
 - `calculator.html` — 3D print quote calculator for that 3D printing business.
 
 The official logo is `assets/amstaffx-logo.png`. It is the file supplied for the site and is used unchanged in the header and as the favicon. It has a black background, so the header is black.
@@ -106,11 +106,11 @@ With the hourly rate left blank, time is 0, the total is 10.40, and the suggeste
 
 `tests/quote.test.js` checks this example, the blank hourly rate, rounding, and validation.
 
-## Placeholders
+## Contact
 
-Email, phone, and address on the home page are placeholders. They are marked `[placeholder — add …]`. They are not real contact details. Do not replace them with invented ones.
+The public contact address is [info@amstaffx.com](mailto:info@amstaffx.com). It forwards to the owner. The site does not publish a phone number or a street address.
 
-Products, prices, reviews, and other businesses are omitted on purpose.
+Product lists, prices, reviews, and the names of other businesses are not on the site.
 
 ## Built with Grok
 
