@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="3D print quote calculator for the 3D printing business under AmstaffX. Estimates material, electricity, time, and a markup from numbers you enter.">
+  <title>3D print quote calculator — AmstaffX</title>
+  <link rel="icon" href="assets/amstaffx-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/amstaffx-logo.png">
+  <link rel="preload" href="assets/amstaffx-logo.png" as="image">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-calculator">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/amstaffx-logo.png" width="1774" height="887" alt="AmstaffX, home">
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#printing">3D printing</a></li>
+          <li><a href="calculator.html" aria-current="page">3D print calculator</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <div class="page-intro">
+        <p class="kicker">AmstaffX · 3D printing</p>
+        <h1>3D print quote calculator</h1>
+        <p class="lede">Estimate a print for the 3D printing business under AmstaffX. Enter filament, power, time, and markup. Amounts use the same currency as the prices you type.</p>
+      </div>
+      <p id="quote-status" class="quote-status" aria-live="polite">Enter filament, print time, and markup to see an estimate.</p>
+      <noscript>
+        <p class="notice">JavaScript is off, so the estimate cannot update. The calculator stays on this page and does not send the numbers anywhere. Turn JavaScript on to use it.</p>
+      </noscript>
+      <div class="calc-layout">
+        <form id="quote-form" novalidate>
+          <fieldset>
+            <legend>Material</legend>
+            <div class="fields">
+              <div class="field">
+                <label for="filamentGrams">Filament used (grams)</label>
+                <input id="filamentGrams" name="filamentGrams" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="filamentGrams-error" aria-invalid="false" required>
+                <p class="field-error" id="filamentGrams-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="filamentCostPerKg">Filament cost per kg</label>
+                <input id="filamentCostPerKg" name="filamentCostPerKg" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="filamentCostPerKg-error" aria-invalid="false" required>
+                <p class="field-error" id="filamentCostPerKg-error" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Machine and power</legend>
+            <div class="fields">
+              <div class="field">
+                <label for="printHours">Print time (hours)</label>
+                <input id="printHours" name="printHours" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="printHours-hint printHours-error" aria-invalid="false" required>
+                <p class="hint" id="printHours-hint">Decimals are fine. 1.5 is an hour and a half.</p>
+                <p class="field-error" id="printHours-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="printerWatts">Printer power (watts)</label>
+                <input id="printerWatts" name="printerWatts" value="120" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="printerWatts-hint printerWatts-error" aria-invalid="false" required>
+                <p class="hint" id="printerWatts-hint">Change this to the wattage your printer draws while printing.</p>
+                <p class="field-error" id="printerWatts-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="electricityPricePerKwh">Electricity price per kWh</label>
+                <input id="electricityPricePerKwh" name="electricityPricePerKwh" value="0.16" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="electricityPricePerKwh-hint electricityPricePerKwh-error" aria-invalid="false" required>
+                <p class="hint" id="electricityPricePerKwh-hint">Change this to the price you pay per kWh.</p>
+                <p class="field-error" id="electricityPricePerKwh-error" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Time and markup</legend>
+            <div class="fields">
+              <div class="field">
+                <label for="hourlyRate">Labor or machine time per hour (optional)</label>
+                <input id="hourlyRate" name="hourlyRate" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hourlyRate-hint hourlyRate-error" aria-invalid="false">
+                <p class="hint" id="hourlyRate-hint">Leave blank to leave time out of the total. A zero here is an hourly rate of zero.</p>
+                <p class="field-error" id="hourlyRate-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="markupPercent">Markup (percent)</label>
+                <input id="markupPercent" name="markupPercent" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="markupPercent-hint markupPercent-error" aria-invalid="false" required>
+                <p class="hint" id="markupPercent-hint">Added on top of total cost. 0 means the suggested price equals the total cost.</p>
+                <p class="field-error" id="markupPercent-error" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button class="button" type="submit">Update estimate</button>
+            <button class="button button-secondary" id="reset-quote" type="button">Reset to starting values</button>
+          </div>
+        </form>
+        <section class="results" aria-labelledby="estimate-heading">
+          <h2 id="estimate-heading">Estimate</h2>
+          <dl class="totals">
+            <div>
+              <dt>Material cost</dt>
+              <dd id="out-material">—</dd>
+            </div>
+            <div>
+              <dt>Electricity cost</dt>
+              <dd>
+                <span id="out-electricity">—</span>
+                <span class="sub" id="out-kwh" hidden></span>
+              </dd>
+            </div>
+            <div>
+              <dt>Time cost</dt>
+              <dd>
+                <span id="out-time">—</span>
+                <span class="sub" id="out-time-note" hidden></span>
+              </dd>
+            </div>
+            <div>
+              <dt>Total cost</dt>
+              <dd id="out-total">—</dd>
+            </div>
+          </dl>
+          <div class="price">
+            <h3>Suggested selling price</h3>
+            <span class="amount" id="out-price">—</span>
+            <p>Same currency as the prices you entered. Rounded to the nearest hundredth.</p>
+          </div>
+        </section>
+      </div>
+      <details class="formula">
+        <summary>Formulas</summary>
+        <ul>
+          <li>Material cost = (grams ÷ 1,000) × cost per kg, rounded to the nearest hundredth.</li>
+          <li>Electricity, in kWh = watts × hours ÷ 1,000.</li>
+          <li>Electricity cost = kWh × price per kWh, rounded to the nearest hundredth.</li>
+          <li>Time cost = hours × hourly rate, or 0 if the rate is left blank, then rounded to the nearest hundredth.</li>
+          <li>Total cost = material + electricity + time, using those rounded amounts.</li>
+          <li>Suggested selling price = total × (1 + markup ÷ 100), rounded to the nearest hundredth.</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>AmstaffX</p>
+      <p>Innovation Without Fences</p>
+    </div>
+  </footer>
+  <script type="module" src="js/calculator.js"></script>
+</body>
+</html>
